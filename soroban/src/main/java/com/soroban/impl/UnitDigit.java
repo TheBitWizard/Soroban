@@ -1,0 +1,38 @@
+package com.soroban.impl;
+
+import com.soroban.abstractions.BaseDigit;
+import com.soroban.abstractions.BaseDigitStack;
+
+public class UnitDigit implements BaseDigit {
+    
+    // As in any natural repesentation of numbers, each digit of the soroban represents a decimal shift that composes the total value of a number expressed in the soroban.
+    private final int DIGIT_MULTIPLYER = 1; 
+
+    private BaseDigitStack upper_stack;
+    private BaseDigitStack lower_stack;
+
+    public UnitDigit() {
+        this.upper_stack = new UpperDigitStack();
+        this.lower_stack = new LowerDigitStack();
+    }
+
+    @Override
+    public int getMultiplier() {
+        return DIGIT_MULTIPLYER;
+    }
+
+    @Override
+    public int getSum() {
+        return ( upper_stack.getSumOfPieces() + lower_stack.getSumOfPieces() ) * getMultiplier();
+    }
+
+    @Override
+    public void addToUpperStack() {
+        upper_stack.stackDown();
+    }
+
+    @Override
+    public void addToLowerStack() {
+        lower_stack.stackUp();
+    }
+}
