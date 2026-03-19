@@ -5,6 +5,8 @@ import java.util.Deque;
 
 import com.soroban.abstractions.BaseDigitStack;
 import com.soroban.abstractions.BasePiece;
+import com.soroban.standards.StandardStack;
+import com.soroban.standards.StandardPiece;
 
 public class UpperDigitStack implements BaseDigitStack {
 
@@ -15,7 +17,7 @@ public class UpperDigitStack implements BaseDigitStack {
     Deque<BasePiece> discounting_end = new ArrayDeque<BasePiece>(); // All pieces placed here will not be accounted when the method getSumOfPieces() is called.
 
     public UpperDigitStack() {
-        for (int i = 0; i < MAX_PIECES_UPPER; i++) {
+        for (int i = 0; i < StandardStack.MAX_PIECES_UPPER; i++) {
 
             // Creates a new digit stack adding the correct number of pieces and setting the position of pieces to a null state, which is the initial state of the upper stack. The pieces are added to the discounting end since the counting end is initially empty.
 
@@ -27,7 +29,7 @@ public class UpperDigitStack implements BaseDigitStack {
     // Returns the total sum of pieces counted in the stack.
     @Override
     public int getSumOfPieces() {
-        return counting_end.size() * BasePiece.VALUE_UPPER_STACK;
+        return counting_end.size() * StandardPiece.VALUE_UPPER_STACK;
     }
 
     // The methods overriden below are the opposite of the methods in the lower stack class, since the initial position of pieces (discounting end) in upper stack is upwards instead of downwards as in the lower stack.

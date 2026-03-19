@@ -2,11 +2,12 @@ package com.soroban.impl;
 
 import com.soroban.abstractions.BaseDigit;
 import com.soroban.abstractions.BaseDigitStack;
+import com.soroban.standards.StandardDigit;
 
 public class HundredDigit implements BaseDigit {
     
     // As in any natural repesentation of numbers, each digit of the soroban represents a decimal shift that composes the total value of a number expressed in the soroban.
-    private final int DIGIT_MULTIPLYER = 100; 
+    private final int DIGIT_MULTIPLIER = StandardDigit.HUNDRED_MULTIPLIER;
 
     private BaseDigitStack upper_stack;
     private BaseDigitStack lower_stack;
@@ -18,7 +19,7 @@ public class HundredDigit implements BaseDigit {
 
     @Override
     public int getMultiplier() {
-        return DIGIT_MULTIPLYER;
+        return DIGIT_MULTIPLIER;
     }
 
     @Override

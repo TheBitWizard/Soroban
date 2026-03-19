@@ -1,6 +1,7 @@
 package com.soroban.impl;
 
 import com.soroban.abstractions.BasePiece;
+import com.soroban.standards.StandardPiece;
 
 public class Piece implements BasePiece {
 
@@ -24,10 +25,10 @@ public class Piece implements BasePiece {
 
         if (isFromUpperStack) {
 
-            return VALUE_UPPER_STACK;
+            return StandardPiece.VALUE_UPPER_STACK;
         } else {
             
-            return VALUE_LOWER_STACK;
+            return StandardPiece.VALUE_LOWER_STACK;
         }
     }
 }
