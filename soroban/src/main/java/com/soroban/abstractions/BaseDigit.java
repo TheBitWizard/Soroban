@@ -2,7 +2,6 @@ package com.soroban.abstractions;
 
 public interface BaseDigit {
     public int getSum();
-    public int getMultiplier();
-    public void addToUpperStack();
-    public void addToLowerStack();
+    public void pushToStack(int stack_code);
+    public void pullToStack(int stack_code);
 }

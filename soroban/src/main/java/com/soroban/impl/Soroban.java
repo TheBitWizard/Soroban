@@ -1,57 +1,52 @@
 package com.soroban.impl;
 
 import com.soroban.abstractions.BaseSoroban;
+import com.soroban.abstractions.BaseDigit;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Soroban implements BaseSoroban {
 
-    private UnitDigit unit_digit;
-    private TenDigit ten_digit;
-    private HundredDigit hundred_digit;
+    private List<BaseDigit> digits = new ArrayList<BaseDigit>();
 
-    public Soroban() {
-        this.unit_digit = new UnitDigit();
-        this.ten_digit = new TenDigit();
-        this.hundred_digit = new HundredDigit();
-    }
+    public Soroban(int total_digits) {
 
-    @Override
-    public void addUnitDigit(String stack_type) {
-        if (stack_type.equals("upper")) {
+        if (total_digits > 9) {
+            throw new UnsupportedOperationException("This version of Soroban can only have up to 9 digits.");
+        }
 
-            unit_digit.addToUpperStack();
+        for(int i = 0; i < total_digits; i++) {
 
-        } else if (stack_type.equals("lower")) {
+            int digit_multiplier = (int) Math.pow(10, i);
 
-            unit_digit.addToLowerStack();
+            digits.add( new Digit(digit_multiplier) );
         }
     }
 
     @Override
-    public void addTenDigit(String stack_type) {
-        if (stack_type.equals("upper")) {
+    public void pushPiece(int digit_index, int stack_code) {
 
-            ten_digit.addToUpperStack();
-
-        } else if (stack_type.equals("lower")) {
-
-            ten_digit.addToLowerStack();
-        }
+        BaseDigit digit = digits.remove(digit_index);
+        digit.pushToStack(stack_code);
+        digits.add(digit_index, digit);
     }
 
     @Override
-    public void addHundredDigit(String stack_type) {
-        if (stack_type.equals("upper")) {
+    public void pullPiece(int digit_index, int stack_code) {
 
-            hundred_digit.addToUpperStack();
-
-        } else if (stack_type.equals("lower")) {
-
-            hundred_digit.addToLowerStack();
-        }
+        BaseDigit digit = digits.remove(digit_index);
+        digit.pullToStack(stack_code);
+        digits.add(digit_index, digit);
     }
 
     @Override
     public int getValue() {
-        return unit_digit.getSum() + ten_digit.getSum() + hundred_digit.getSum();
+        int value = 0;
+
+        for (BaseDigit digit : digits) {
+            value += digit.getSum();
+        }
+
+        return value;
     }
 }
